@@ -45,3 +45,5 @@ copilot-messages.log
 # System files
 .DS_Store
 .project/attachments/files/**
+node_modules
+dist

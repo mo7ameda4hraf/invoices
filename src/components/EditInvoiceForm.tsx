@@ -102,26 +102,28 @@ const EditInvoiceForm = () => {
           depositAmount: response.depositAmount || 0,
           depositDate: response.depositDate || "",
           cancellationPolicy: (response as any).cancellationPolicy || "",
-          table: response.table?.map((room: any) => ({
-            customer: room.customer || "",
-            guestName: room.guestName || "",
-            roomType: room.roomType || "",
-            bedType: room.bedType || "",
-            smoking: room.smoking || "Non-smoking",
-            breakfast: room.breakfast || false,
-            extras: room.extras || "",
-            nights: room.nights || 1,
-            average: room.average || 0,
-            checkInDate: room.checkInDate || response.checkInDate || "",
-            checkOutDate: room.checkOutDate || response.checkOutDate || "",
-            hotelConfirmationNumber: room.hotelConfirmationNumber || "",
-          })) || [],
+          table:
+            response.table?.map((room: any) => ({
+              customer: room.customer || "",
+              guestName: room.guestName || "",
+              roomType: room.roomType || "",
+              bedType: room.bedType || "",
+              smoking: room.smoking || "Non-smoking",
+              breakfast: room.breakfast || false,
+              extras: room.extras || "",
+              nights: room.nights || 1,
+              average: room.average || 0,
+              checkInDate: room.checkInDate || response.checkInDate || "",
+              checkOutDate: room.checkOutDate || response.checkOutDate || "",
+              hotelConfirmationNumber: room.hotelConfirmationNumber || "",
+            })) || [],
         };
         reset(apiData);
-      }
-      catch (err) {
+      } catch (err) {
         console.error("Error loading invoice:", err);
-        toast.error(err instanceof Error ? err.message : "Failed to load invoice");
+        toast.error(
+          err instanceof Error ? err.message : "Failed to load invoice"
+        );
 
         if (err instanceof Error && err.message.includes("401")) {
           apiService.clearToken();
@@ -156,8 +158,8 @@ const EditInvoiceForm = () => {
         customer: data.customer || "",
         company: data.company || "",
         address: data.address || "",
-        phone: data.phone?.filter((p) => p?.trim()) || [],
-        email: data.email?.filter((e) => e?.trim()) || [],
+        phone: data.phone?.filter((p: string) => p?.trim()) || [],
+        email: data.email?.filter((e: string) => e?.trim()) || [],
         hotelName: data.hotelName || "",
         hotelAddress: data.hotelAddress || "",
         hotelPhone: data.hotelPhone || "",
@@ -168,7 +170,11 @@ const EditInvoiceForm = () => {
         taxInPrecent: parseFloat(data.taxInPercent?.toString() || "0"),
         totalRooms: parseInt(data.totalRooms?.toString() || "0"),
         totalNights:
-          data.table?.reduce((sum, room) => sum + (room.nights || 0), 0) || 0,
+          data.table?.reduce(
+            (sum: number, room: { nights?: number }) =>
+              sum + (room.nights || 0),
+            0
+          ) || 0,
         collectedAmount: parseFloat(data.collectedAmount?.toString() || "0"),
         refundAmount: 0,
         penaltyFees: parseFloat(data.penaltyFees?.toString() || "0"),
@@ -183,8 +189,12 @@ const EditInvoiceForm = () => {
         numberOfAdults: 1,
         creditCard: data.creditCard || "",
         paymentType: data.paymentType || "fullPay",
-        depositAmount: data.paymentType === "deposit" ? parseFloat(data.depositAmount?.toString() || "0") : 0,
-        depositDate: data.paymentType === "deposit" ? data.depositDate || "" : "",
+        depositAmount:
+          data.paymentType === "deposit"
+            ? parseFloat(data.depositAmount?.toString() || "0")
+            : 0,
+        depositDate:
+          data.paymentType === "deposit" ? data.depositDate || "" : "",
         table:
           data.table?.map((room: any) => ({
             nights: room.nights || 1,
@@ -210,7 +220,9 @@ const EditInvoiceForm = () => {
       navigate(`/reservation/${id}`);
     } catch (err) {
       console.error("Error updating invoice:", err);
-      toast.error(err instanceof Error ? err.message : "Failed to update invoice");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to update invoice"
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -284,7 +296,7 @@ const EditInvoiceForm = () => {
     if (newTotalRooms > currentTotalRooms) {
       // Add new rooms
       const roomsToAdd = newTotalRooms - currentTotalRooms;
-        const newRooms = Array(roomsToAdd)
+      const newRooms = Array(roomsToAdd)
         .fill(null)
         .map(() => ({
           customer: "",
@@ -499,30 +511,30 @@ const EditInvoiceForm = () => {
                         placeholder="+1 (555) 123-4567"
                       />
                     </div>
-                      <button
-                        type="button"
+                    <button
+                      type="button"
                       onClick={() => removeField("phone", index)}
-                        className="inline-flex items-center gap-x-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-600 shadow-sm hover:bg-red-100"
+                      className="inline-flex items-center gap-x-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-600 shadow-sm hover:bg-red-100"
+                    >
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
                       >
-                        <svg
-                          className="h-4 w-4"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M8.75 1A2.75 2.75 0 006 3.74v-.443c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432v.443A2.75 2.75 0 0015.25 6h.5a.75.75 0 010 1.5h-.5a1.25 1.25 0 01-1.25-1.25v-.443c0-.57-.125-.988-.243-1.227a.856.856 0 00-.206-.275.364.364 0 00-.177-.09c-.081-.02-.23-.034-.49-.034h-2.268c-.26 0-.409.014-.49.035a.363.363 0 00-.177.09.86.86 0 00-.205.274c-.119.24-.244.657-.244 1.227v.443A1.25 1.25 0 018 6.25h4.5v1.5H8A2.75 2.75 0 015.25 5v-.5c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432V6h-1.5V3.75z"
-                            clipRule="evenodd"
-                          />
-                          <path
-                            fillRule="evenodd"
-                            d="M14.5 6h-9v10.25c0 .647.22 1.28.645 1.707.426.426 1.06.646 1.707.646h4.296c.646 0 1.28-.22 1.707-.646.426-.426.645-1.06.645-1.707V6zM7.25 6.75v9.5c0 .138.112.25.25.25h4.5a.25.25 0 00.25-.25v-9.5h-5z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                        Remove
-                      </button>
+                        <path
+                          fillRule="evenodd"
+                          d="M8.75 1A2.75 2.75 0 006 3.74v-.443c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432v.443A2.75 2.75 0 0015.25 6h.5a.75.75 0 010 1.5h-.5a1.25 1.25 0 01-1.25-1.25v-.443c0-.57-.125-.988-.243-1.227a.856.856 0 00-.206-.275.364.364 0 00-.177-.09c-.081-.02-.23-.034-.49-.034h-2.268c-.26 0-.409.014-.49.035a.363.363 0 00-.177.09.86.86 0 00-.205.274c-.119.24-.244.657-.244 1.227v.443A1.25 1.25 0 018 6.25h4.5v1.5H8A2.75 2.75 0 015.25 5v-.5c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432V6h-1.5V3.75z"
+                          clipRule="evenodd"
+                        />
+                        <path
+                          fillRule="evenodd"
+                          d="M14.5 6h-9v10.25c0 .647.22 1.28.645 1.707.426.426 1.06.646 1.707.646h4.296c.646 0 1.28-.22 1.707-.646.426-.426.645-1.06.645-1.707V6zM7.25 6.75v9.5c0 .138.112.25.25.25h4.5a.25.25 0 00.25-.25v-9.5h-5z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                      Remove
+                    </button>
                   </div>
                 ))}
               </div>
@@ -560,30 +572,30 @@ const EditInvoiceForm = () => {
                         placeholder="email@example.com"
                       />
                     </div>
-                      <button
-                        type="button"
+                    <button
+                      type="button"
                       onClick={() => removeField("email", index)}
-                        className="inline-flex items-center gap-x-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-600 shadow-sm hover:bg-red-100"
+                      className="inline-flex items-center gap-x-1.5 rounded-md bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-600 shadow-sm hover:bg-red-100"
+                    >
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
                       >
-                        <svg
-                          className="h-4 w-4"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M8.75 1A2.75 2.75 0 006 3.74v-.443c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432v.443A2.75 2.75 0 0015.25 6h.5a.75.75 0 010 1.5h-.5a1.25 1.25 0 01-1.25-1.25v-.443c0-.57-.125-.988-.243-1.227a.856.856 0 00-.206-.275.364.364 0 00-.177-.09c-.081-.02-.23-.034-.49-.034h-2.268c-.26 0-.409.014-.49.035a.363.363 0 00-.177.09.86.86 0 00-.205.274c-.119.24-.244.657-.244 1.227v.443A1.25 1.25 0 018 6.25h4.5v1.5H8A2.75 2.75 0 015.25 5v-.5c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432V6h-1.5V3.75z"
-                            clipRule="evenodd"
-                          />
-                          <path
-                            fillRule="evenodd"
-                            d="M14.5 6h-9v10.25c0 .647.22 1.28.645 1.707.426.426 1.06.646 1.707.646h4.296c.646 0 1.28-.22 1.707-.646.426-.426.645-1.06.645-1.707V6zM7.25 6.75v9.5c0 .138.112.25.25.25h4.5a.25.25 0 00.25-.25v-9.5h-5z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                        Remove
-                      </button>
+                        <path
+                          fillRule="evenodd"
+                          d="M8.75 1A2.75 2.75 0 006 3.74v-.443c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432v.443A2.75 2.75 0 0015.25 6h.5a.75.75 0 010 1.5h-.5a1.25 1.25 0 01-1.25-1.25v-.443c0-.57-.125-.988-.243-1.227a.856.856 0 00-.206-.275.364.364 0 00-.177-.09c-.081-.02-.23-.034-.49-.034h-2.268c-.26 0-.409.014-.49.035a.363.363 0 00-.177.09.86.86 0 00-.205.274c-.119.24-.244.657-.244 1.227v.443A1.25 1.25 0 018 6.25h4.5v1.5H8A2.75 2.75 0 015.25 5v-.5c0-.573.124-1.054.325-1.432.217-.408.526-.726.913-.898.373-.164.768-.24 1.11-.24h2.304c.342 0 .736.076 1.11.24.386.172.696.49.912.898.202.378.326.86.326 1.432V6h-1.5V3.75z"
+                          clipRule="evenodd"
+                        />
+                        <path
+                          fillRule="evenodd"
+                          d="M14.5 6h-9v10.25c0 .647.22 1.28.645 1.707.426.426 1.06.646 1.707.646h4.296c.646 0 1.28-.22 1.707-.646.426-.426.645-1.06.645-1.707V6zM7.25 6.75v9.5c0 .138.112.25.25.25h4.5a.25.25 0 00.25-.25v-9.5h-5z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                      Remove
+                    </button>
                   </div>
                 ))}
               </div>
@@ -774,56 +786,56 @@ const EditInvoiceForm = () => {
 
             {/* Room Details Section */}
             <div className="space-y-6 pt-6 border-t border-gray-200">
-                <h2 className="text-lg font-semibold text-gray-900">
-                  Room Details
-                </h2>
+              <h2 className="text-lg font-semibold text-gray-900">
+                Room Details
+              </h2>
 
-                {fields.map((field, index) => (
-                  <div
-                    key={field.id}
+              {fields.map((field, index) => (
+                <div
+                  key={field.id}
                   className="border border-gray-200 rounded-lg p-4 space-y-4"
                 >
                   <div className="flex justify-between items-center">
                     <h3 className="font-medium">Room {index + 1}</h3>
-                      {index > 0 && (
-                        <button
-                          type="button"
+                    {index > 0 && (
+                      <button
+                        type="button"
                         onClick={() => remove(index)}
                         className="text-sm text-red-600 hover:text-red-800"
-                        >
-                          Remove Room
-                        </button>
+                      >
+                        Remove Room
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label
+                        htmlFor={`table.${index}.guestName`}
+                        className="block text-sm font-medium text-gray-700"
+                      >
+                        Guest Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id={`table.${index}.guestName`}
+                        type="text"
+                        {...register(`table.${index}.guestName` as const)}
+                        className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                      />
+                      {errors.table?.[index]?.guestName && (
+                        <p className="mt-1 text-sm text-red-600">
+                          {errors.table[index]?.guestName?.message}
+                        </p>
                       )}
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <label
-                          htmlFor={`table.${index}.guestName`}
-                          className="block text-sm font-medium text-gray-700"
-                        >
-                        Guest Name <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                          id={`table.${index}.guestName`}
-                        type="text"
-                          {...register(`table.${index}.guestName` as const)}
-                        className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
-                        />
-                        {errors.table?.[index]?.guestName && (
-                          <p className="mt-1 text-sm text-red-600">
-                          {errors.table[index]?.guestName?.message}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="space-y-2">
-                        <label
-                          htmlFor={`table.${index}.roomType`}
-                          className="block text-sm font-medium text-gray-700"
-                        >
+                    <div className="space-y-2">
+                      <label
+                        htmlFor={`table.${index}.roomType`}
+                        className="block text-sm font-medium text-gray-700"
+                      >
                         Room Type
-                        </label>
+                      </label>
                       <div className="flex space-x-2">
                         <select
                           id={`table.${index}.roomType`}
@@ -854,86 +866,90 @@ const EditInvoiceForm = () => {
                             className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
                             placeholder="Enter room type"
                           />
-                        {errors.table?.[index]?.roomType && (
-                          <p className="mt-1 text-sm text-red-600">
+                          {errors.table?.[index]?.roomType && (
+                            <p className="mt-1 text-sm text-red-600">
                               {errors.table[index]?.roomType?.message}
-                          </p>
-                        )}
+                            </p>
+                          )}
                         </div>
                       )}
                     </div>
-                      </div>
+                  </div>
 
-                      {/* Room Check-in and Check-out Dates */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <label
-                            htmlFor={`table.${index}.checkInDate`}
-                            className="block text-sm font-medium text-gray-700"
-                          >
-                            Check-in Date <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            id={`table.${index}.checkInDate`}
-                            type="date"
-                            {...register(`table.${index}.checkInDate` as const)}
-                            min={getTodayDate()}
-                            className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
-                          />
-                          {errors.table?.[index]?.checkInDate && (
-                            <p className="mt-1 text-sm text-red-600">
-                              {errors.table[index]?.checkInDate?.message}
-                            </p>
-                          )}
-                        </div>
+                  {/* Room Check-in and Check-out Dates */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label
+                        htmlFor={`table.${index}.checkInDate`}
+                        className="block text-sm font-medium text-gray-700"
+                      >
+                        Check-in Date <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id={`table.${index}.checkInDate`}
+                        type="date"
+                        {...register(`table.${index}.checkInDate` as const)}
+                        min={getTodayDate()}
+                        className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                      />
+                      {errors.table?.[index]?.checkInDate && (
+                        <p className="mt-1 text-sm text-red-600">
+                          {errors.table[index]?.checkInDate?.message}
+                        </p>
+                      )}
+                    </div>
 
-                        <div className="space-y-2">
-                          <label
-                            htmlFor={`table.${index}.checkOutDate`}
-                            className="block text-sm font-medium text-gray-700"
-                          >
-                            Check-out Date <span className="text-red-500">*</span>
-                          </label>
-                          <input
-                            id={`table.${index}.checkOutDate`}
-                            type="date"
-                            {...register(`table.${index}.checkOutDate` as const)}
-                            min={watch(`table.${index}.checkInDate`) || getTodayDate()}
-                            className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
-                          />
-                          {errors.table?.[index]?.checkOutDate && (
-                            <p className="mt-1 text-sm text-red-600">
-                              {errors.table[index]?.checkOutDate?.message}
-                            </p>
-                          )}
-                        </div>
-                      </div>
+                    <div className="space-y-2">
+                      <label
+                        htmlFor={`table.${index}.checkOutDate`}
+                        className="block text-sm font-medium text-gray-700"
+                      >
+                        Check-out Date <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id={`table.${index}.checkOutDate`}
+                        type="date"
+                        {...register(`table.${index}.checkOutDate` as const)}
+                        min={
+                          watch(`table.${index}.checkInDate`) || getTodayDate()
+                        }
+                        className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                      />
+                      {errors.table?.[index]?.checkOutDate && (
+                        <p className="mt-1 text-sm text-red-600">
+                          {errors.table[index]?.checkOutDate?.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
-                      {/* Hotel Confirmation Number */}
-                      <div className="space-y-2">
-                        <label
-                          htmlFor={`table.${index}.hotelConfirmationNumber`}
-                          className="block text-sm font-medium text-gray-700"
-                        >
-                          Hotel Confirmation Number (Optional)
-                        </label>
-                        <input
-                          id={`table.${index}.hotelConfirmationNumber`}
-                          type="text"
-                          {...register(`table.${index}.hotelConfirmationNumber` as const)}
-                          className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
-                          placeholder="e.g., HCN-123456 (Optional)"
-                        />
-                      </div>
+                  {/* Hotel Confirmation Number */}
+                  <div className="space-y-2">
+                    <label
+                      htmlFor={`table.${index}.hotelConfirmationNumber`}
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      Hotel Confirmation Number (Optional)
+                    </label>
+                    <input
+                      id={`table.${index}.hotelConfirmationNumber`}
+                      type="text"
+                      {...register(
+                        `table.${index}.hotelConfirmationNumber` as const
+                      )}
+                      className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                      placeholder="e.g., HCN-123456 (Optional)"
+                    />
+                  </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <label
-                          htmlFor={`table.${index}.bedType`}
-                          className="block text-sm font-medium text-gray-700"
-                        >
+                    <div className="space-y-2">
+                      <label
+                        htmlFor={`table.${index}.bedType`}
+                        className="block text-sm font-medium text-gray-700"
+                      >
                         Bed Type
-                        </label>
+                      </label>
                       <div className="flex space-x-2">
                         <select
                           id={`table.${index}.bedType`}
@@ -966,42 +982,42 @@ const EditInvoiceForm = () => {
                             className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
                             placeholder="Enter bed type"
                           />
-                        {errors.table?.[index]?.bedType && (
-                          <p className="mt-1 text-sm text-red-600">
+                          {errors.table?.[index]?.bedType && (
+                            <p className="mt-1 text-sm text-red-600">
                               {errors.table[index]?.bedType?.message}
-                          </p>
+                            </p>
                           )}
                         </div>
-                        )}
-                      </div>
-
-                      <div className="space-y-2">
-                        <label
-                          htmlFor={`table.${index}.smoking`}
-                          className="block text-sm font-medium text-gray-700"
-                        >
-                          Smoking Preference
-                        </label>
-                        <select
-                          id={`table.${index}.smoking`}
-                          {...register(`table.${index}.smoking` as const)}
-                        className="block w-full py-2.5 pl-4 pr-10 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
-                        >
-                          <option value="Non-smoking">Non-smoking</option>
-                          <option value="Smoking">Smoking</option>
-                        </select>
+                      )}
                     </div>
-                      </div>
+
+                    <div className="space-y-2">
+                      <label
+                        htmlFor={`table.${index}.smoking`}
+                        className="block text-sm font-medium text-gray-700"
+                      >
+                        Smoking Preference
+                      </label>
+                      <select
+                        id={`table.${index}.smoking`}
+                        {...register(`table.${index}.smoking` as const)}
+                        className="block w-full py-2.5 pl-4 pr-10 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                      >
+                        <option value="Non-smoking">Non-smoking</option>
+                        <option value="Smoking">Smoking</option>
+                      </select>
+                    </div>
+                  </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      <div className="space-y-2">
+                    <div className="space-y-2">
                       <label
                         htmlFor={`table.${index}.nights`}
                         className="block text-sm font-medium text-gray-700"
                       >
                         Nights
                       </label>
-                          <input
+                      <input
                         id={`table.${index}.nights`}
                         type="number"
                         min="1"
@@ -1046,27 +1062,27 @@ const EditInvoiceForm = () => {
                             className="ml-2 block text-sm text-gray-700"
                           >
                             Breakfast Included
-                        </label>
+                          </label>
                         </div>
                       </div>
                     </div>
-                      </div>
+                  </div>
 
                   <div className="space-y-2">
-                        <label
-                          htmlFor={`table.${index}.extras`}
-                          className="block text-sm font-medium text-gray-700"
-                        >
+                    <label
+                      htmlFor={`table.${index}.extras`}
+                      className="block text-sm font-medium text-gray-700"
+                    >
                       Extras
-                        </label>
+                    </label>
                     <input
-                          id={`table.${index}.extras`}
+                      id={`table.${index}.extras`}
                       type="text"
-                          {...register(`table.${index}.extras` as const)}
-                          className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                      {...register(`table.${index}.extras` as const)}
+                      className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
                       placeholder="e.g., Extra bed, Early check-in, etc."
-                        />
-                      </div>
+                    />
+                  </div>
                 </div>
               ))}
 
@@ -1076,7 +1092,7 @@ const EditInvoiceForm = () => {
                   onClick={() => {
                     const currentRooms = getValues("table") || [];
                     const lastRoom = currentRooms[currentRooms.length - 1];
-                    
+
                     if (lastRoom) {
                       // Duplicate the last room's data
                       append({
@@ -1090,25 +1106,27 @@ const EditInvoiceForm = () => {
                         nights: lastRoom.nights || watch("totalNights") || 1,
                         average: lastRoom.average || 0,
                         checkInDate: lastRoom.checkInDate || checkInDate || "",
-                        checkOutDate: lastRoom.checkOutDate || checkOutDate || "",
-                        hotelConfirmationNumber: lastRoom.hotelConfirmationNumber || "",
+                        checkOutDate:
+                          lastRoom.checkOutDate || checkOutDate || "",
+                        hotelConfirmationNumber:
+                          lastRoom.hotelConfirmationNumber || "",
                       });
                     } else {
                       // Fallback to default values if no rooms exist
-                    append({
-                      customer: "",
-                      guestName: "",
-                      roomType: "",
-                      bedType: "",
-                      smoking: "Non-smoking",
-                      breakfast: false,
-                      extras: "",
-                      nights: watch("totalNights") || 1,
-                      average: 0,
-                      checkInDate: checkInDate || "",
-                      checkOutDate: checkOutDate || "",
+                      append({
+                        customer: "",
+                        guestName: "",
+                        roomType: "",
+                        bedType: "",
+                        smoking: "Non-smoking",
+                        breakfast: false,
+                        extras: "",
+                        nights: watch("totalNights") || 1,
+                        average: 0,
+                        checkInDate: checkInDate || "",
+                        checkOutDate: checkOutDate || "",
                         hotelConfirmationNumber: "",
-                    });
+                      });
                     }
                   }}
                   className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-indigo-500"
@@ -1138,13 +1156,13 @@ const EditInvoiceForm = () => {
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      <div className="space-y-2">
-                        <label
+                <div className="space-y-2">
+                  <label
                     htmlFor="currency"
-                          className="block text-sm font-medium text-gray-700"
-                        >
+                    className="block text-sm font-medium text-gray-700"
+                  >
                     Currency <span className="text-red-500">*</span>
-                        </label>
+                  </label>
                   <div className="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl">
                     <select
                       id="currency"
@@ -1218,92 +1236,96 @@ const EditInvoiceForm = () => {
                         {watch("currency") || "$"}
                       </span>
                     </div>
-                        <input
+                    <input
                       id="collectedAmount"
-                          type="number"
+                      type="number"
                       step="0.01"
                       min="0"
                       {...register("collectedAmount")}
                       className="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-2.5 py-1.5"
                     />
                   </div>
-                      </div>
+                </div>
 
-                      <div className="space-y-2">
-                        <label className="block text-sm font-medium text-gray-700">
-                          Payment Type <span className="text-red-500">*</span>
-                        </label>
-                        <div className="flex space-x-4">
-                          <label className="relative flex items-center cursor-pointer group">
-                            <input
-                              type="radio"
-                              value="fullPay"
-                              {...register("paymentType")}
-                              className="sr-only peer"
-                            />
-                            <div className="flex items-center justify-center w-5 h-5 border-2 border-gray-300 rounded-full transition-all duration-200 group-hover:border-indigo-500 peer-checked:border-indigo-600 peer-checked:bg-indigo-50">
-                              <div className="w-2.5 h-2.5 bg-indigo-600 rounded-full opacity-0 transition-opacity duration-200 peer-checked:opacity-100"></div>
-                            </div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 peer-checked:text-indigo-700">Full Pay</span>
-                          </label>
-                          <label className="relative flex items-center cursor-pointer group">
-                            <input
-                              type="radio"
-                              value="deposit"
-                              {...register("paymentType")}
-                              className="sr-only peer"
-                            />
-                            <div className="flex items-center justify-center w-5 h-5 border-2 border-gray-300 rounded-full transition-all duration-200 group-hover:border-indigo-500 peer-checked:border-indigo-600 peer-checked:bg-indigo-50">
-                              <div className="w-2.5 h-2.5 bg-indigo-600 rounded-full opacity-0 transition-opacity duration-200 peer-checked:opacity-100"></div>
-                            </div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 peer-checked:text-indigo-700">Deposit</span>
-                          </label>
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Payment Type <span className="text-red-500">*</span>
+                  </label>
+                  <div className="flex space-x-4">
+                    <label className="relative flex items-center cursor-pointer group">
+                      <input
+                        type="radio"
+                        value="fullPay"
+                        {...register("paymentType")}
+                        className="sr-only peer"
+                      />
+                      <div className="flex items-center justify-center w-5 h-5 border-2 border-gray-300 rounded-full transition-all duration-200 group-hover:border-indigo-500 peer-checked:border-indigo-600 peer-checked:bg-indigo-50">
+                        <div className="w-2.5 h-2.5 bg-indigo-600 rounded-full opacity-0 transition-opacity duration-200 peer-checked:opacity-100"></div>
+                      </div>
+                      <span className="ml-3 text-sm font-medium text-gray-700 peer-checked:text-indigo-700">
+                        Full Pay
+                      </span>
+                    </label>
+                    <label className="relative flex items-center cursor-pointer group">
+                      <input
+                        type="radio"
+                        value="deposit"
+                        {...register("paymentType")}
+                        className="sr-only peer"
+                      />
+                      <div className="flex items-center justify-center w-5 h-5 border-2 border-gray-300 rounded-full transition-all duration-200 group-hover:border-indigo-500 peer-checked:border-indigo-600 peer-checked:bg-indigo-50">
+                        <div className="w-2.5 h-2.5 bg-indigo-600 rounded-full opacity-0 transition-opacity duration-200 peer-checked:opacity-100"></div>
+                      </div>
+                      <span className="ml-3 text-sm font-medium text-gray-700 peer-checked:text-indigo-700">
+                        Deposit
+                      </span>
+                    </label>
+                  </div>
+                </div>
+                {watch("paymentType") === "deposit" && (
+                  <>
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="depositAmount"
+                        className="block text-sm font-medium text-gray-700"
+                      >
+                        Deposit Amount <span className="text-red-500">*</span>
+                      </label>
+                      <div className="mt-1 relative rounded-md shadow-sm">
+                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                          <span className="text-gray-500 sm:text-sm">$</span>
                         </div>
+                        <input
+                          id="depositAmount"
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          {...register("depositAmount")}
+                          className="pl-7 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-2.5 py-1.5"
+                        />
                       </div>
-                      {watch("paymentType") === "deposit" && (
-                        <>
-                          <div className="space-y-2">
-                            <label
-                              htmlFor="depositAmount"
-                              className="block text-sm font-medium text-gray-700"
-                            >
-                              Deposit Amount <span className="text-red-500">*</span>
-                            </label>
-                            <div className="mt-1 relative rounded-md shadow-sm">
-                              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <span className="text-gray-500 sm:text-sm">$</span>
-                              </div>
-                              <input
-                                id="depositAmount"
-                                type="number"
-                                step="0.01"
-                                min="0"
-                                {...register("depositAmount")}
-                                className="pl-7 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-2.5 py-1.5"
-                              />
-                            </div>
-                          </div>
-                          <div className="space-y-2">
-                            <label
-                              htmlFor="depositDate"
-                              className="block text-sm font-medium text-gray-700"
-                            >
-                              Deposit Date <span className="text-red-500">*</span>
-                            </label>
-                            <input
-                              id="depositDate"
-                              type="date"
-                              {...register("depositDate")}
-                              min={getTodayDate()}
-                              className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
-                            />
-                          </div>
-                        </>
-                      )}
-                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="depositDate"
+                        className="block text-sm font-medium text-gray-700"
+                      >
+                        Deposit Date <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="depositDate"
+                        type="date"
+                        {...register("depositDate")}
+                        min={getTodayDate()}
+                        className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      <div className="space-y-2">
+                <div className="space-y-2">
                   <label
                     htmlFor="taxInPercent"
                     className="block text-sm font-medium text-gray-700"
@@ -1327,9 +1349,9 @@ const EditInvoiceForm = () => {
                       >
                         %
                       </span>
-                        </div>
-                        </div>
-                      </div>
+                    </div>
+                  </div>
+                </div>
 
                 <div className="space-y-2">
                   <label
@@ -1351,8 +1373,8 @@ const EditInvoiceForm = () => {
                       className="pl-7 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-2.5 py-1.5"
                       defaultValue="0"
                     />
-              </div>
-            </div>
+                  </div>
+                </div>
 
                 <div className="space-y-2">
                   <label
@@ -1387,7 +1409,7 @@ const EditInvoiceForm = () => {
                     </p>
                   )}
                 </div>
-                </div>
+              </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -1427,14 +1449,14 @@ const EditInvoiceForm = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="space-y-2">
-                <label
+                <div className="space-y-2">
+                  <label
                     htmlFor="attrition"
-                  className="block text-sm font-medium text-gray-700"
-                >
+                    className="block text-sm font-medium text-gray-700"
+                  >
                     Attrition Policy
-                </label>
-                <input
+                  </label>
+                  <input
                     id="attrition"
                     type="text"
                     {...register("attrition")}
@@ -1517,33 +1539,33 @@ const EditInvoiceForm = () => {
                     )}
                   </div>
                   {errors.cutOffDate && (
-                  <p className="mt-1 text-sm text-red-600">
+                    <p className="mt-1 text-sm text-red-600">
                       {errors.cutOffDate.message}
-                  </p>
-                )}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <label
+              <div className="space-y-2">
+                <label
                   htmlFor="cancellationPolicy"
-                className="block text-sm font-medium text-gray-700"
-              >
+                  className="block text-sm font-medium text-gray-700"
+                >
                   Cancellation Policy Details
-              </label>
-              <textarea
+                </label>
+                <textarea
                   id="cancellationPolicy"
-                rows={3}
+                  rows={3}
                   {...register("cancellationPolicy")}
-                className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
+                  className="block w-full py-2.5 px-4 text-gray-900 bg-white/50 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 sm:text-sm transition-all duration-200 border-none"
                   placeholder="Full cancellation policy details..."
-              />
+                />
               </div>
             </div>
 
-        {/* Form Actions */}
+            {/* Form Actions */}
             <div className="flex flex-col sm:flex-row justify-end gap-4 pt-6 border-t border-gray-200 mt-8">
-          <Link
+              <Link
                 to="/home"
                 className="inline-flex justify-center items-center px-6 py-3 border border-gray-300 shadow-sm text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
               >
@@ -1561,38 +1583,38 @@ const EditInvoiceForm = () => {
                   />
                 </svg>
                 Back to Dashboard
-          </Link>
+              </Link>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
+              <button
+                type="submit"
+                disabled={isSubmitting}
                 className="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-75 disabled:cursor-not-allowed"
-          >
-            {isSubmitting ? (
-              <>
-                <svg
+              >
+                {isSubmitting ? (
+                  <>
+                    <svg
                       className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  ></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  ></path>
-                </svg>
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
+                    </svg>
                     Processing...
-              </>
-            ) : (
+                  </>
+                ) : (
                   <>
                     <svg
                       className="-ml-1 mr-2 h-5 w-5"
@@ -1609,11 +1631,11 @@ const EditInvoiceForm = () => {
                     </svg>
                     Update Invoice
                   </>
-            )}
-          </button>
+                )}
+              </button>
+            </div>
+          </form>
         </div>
-      </form>
-    </div>
       </div>
     </div>
   );
